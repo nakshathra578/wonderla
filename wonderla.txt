@@ -1,0 +1,68 @@
+#include <stdio.h>
+
+int main() {
+int adult_ticket, child_ticket;
+float adult_price = 700, child_price = 500, total_price, discount = 0.1;
+int adult_qty, child_qty;
+float food_price[10] = {100, 150, 80, 120, 70, 90, 60, 110, 130, 140};
+float discount_amt, food_total_price = 0, food_discount = 0.05;
+
+printf("*****WELCOME TO WONDERLA*****\n\n");
+
+printf("Enter the number of adult tickets: ");
+scanf("%d", &adult_qty);
+
+printf("Enter the number of child tickets: ");
+scanf("%d", &child_qty);
+
+adult_ticket = adult_qty * adult_price;
+child_ticket = child_qty * child_price;
+
+total_price = adult_ticket + child_ticket;
+
+if (adult_qty + child_qty >= 10) {
+discount_amt = total_price * discount;
+total_price = total_price - discount_amt;
+}
+
+printf("\nTotal ticket price: Rs.%.2f\n\n", total_price);
+
+printf("**********FOOD SHOP**********\n\n");
+
+for(int i = 0; i < 10; i++) {
+printf("%d. Rs.%.2f\n", i+1, food_price[i]);
+}
+
+printf("\nEnter the item numbers you want to purchase separated by commas: ");
+
+int items[10];
+char ch;
+int i = 0;
+
+while(scanf("%d%c", &items[i], &ch) == 2 && ch == ',') {
+i++;
+}
+items[i++] = ch;
+
+for(int j = 0; j < i; j++) {
+food_total_price += food_price[items[j]-1];
+}
+
+if (food_total_price >= 1000) {
+food_discount = 0.1;
+}
+
+printf("\nTotal food price: Rs.%.2f\n\n", food_total_price);
+
+if (food_total_price > 0) {
+printf("Discount applied: %.2f%%\n", food_discount*100);
+food_discount = food_total_price * food_discount;
+food_total_price = food_total_price - food_discount;
+printf("Discounted food price: Rs.%.2f\n\n", food_total_price);
+}
+
+printf("Total amount to be paid: Rs.%.2f\n\n", total_price + food_total_price);
+
+return 0;
+}
+
